@@ -78,8 +78,8 @@
       emoji:"🛻",
       image:"https://ir-20.ozone.ru/s3/multimedia-1-w/wc1000/20434113968.jpg",
       price:"2 070 ₽ · Озон",
-      description:"Я уже давно хотел этот набор LEGO. Мне очень нравится сам процесс сборки — постепенно собирать детали и наблюдать, как получается целая машина.",
-      details:"Я уже очень давно хотел этот набор LEGO, но так и не купил его. Мне очень нравится сам процесс сборки: постепенно собирать детали одну за другой и наблюдать, как получается целая машина. Поэтому такой подарок был бы особенно приятен.",
+      description:"Я уже очень давно хотел этот набор LEGO, но так и не купил его. Мне очень нравится сам процесс сборки.",
+      details:"Я уже очень давно хотел этот набор LEGO, но так и не купил его. Мне очень нравится сам процесс сборки: постепенно собирать детали одну за другой и наблюдать, как получается целая машина.",
       link:"https://www.ozon.ru/product/konstruktor-tehnik-ford-raptor-f-150-1379-detaley-mashina-ford-raptor-f-150-creator-model-racing-2776800220/?is_apparel_size_selected=true&sh=-mZ74z9hvg"
     },
     {
@@ -88,7 +88,7 @@
       emoji:"🖥️",
       image:"https://ir.ozone.ru/s3/multimedia-1-a/wc1000/15062391874.jpg",
       price:"1 979 ₽ · Озон (цена может меняться)",
-      description:"Давно хотел кронштейн для монитора: с ним удобнее менять положение экрана и освобождается место на столе.",
+      description:"Я давно хотел кронштейн для монитора: с ним удобнее менять положение экрана и освобождается место на столе.",
       details:"Я уже давно хотел кронштейн для монитора. С ним будет намного удобнее менять положение экрана, а ещё он поможет освободить место на столе и сделать моё игровое пространство аккуратнее.",
       link:"https://www.ozon.ru/product/kronshteyn-dlya-monitora-nastolnyy-13-32-vesa-75x75-100x100-povorotnyy-reguliruemyy-nagruzka-do-9-kg-3149685335/"
     },
@@ -98,7 +98,7 @@
       emoji:"🖱️",
       image:"https://ir-20.ozone.ru/s3/multimedia-1-x/wc1000/13913151117.jpg",
       price:"2 338 ₽ · Озон (цена может меняться)",
-      description:"Хочу заменить свою старую мышку на чёрную беспроводную VXE R1 SE+ Black.",
+      description:"Моей нынешней мышке уже около трёх лет, и она начинает подтормаживать. Хочу заменить её на чёрную беспроводную мышку.",
       details:"Моей нынешней мышке уже около трёх лет, и она начинает подтормаживать. К тому же она белая, поэтому на ней постоянно заметны пыль и грязь. Хочу заменить её на чёрную беспроводную мышку, которая будет удобна и для игр, и для обычного использования.",
       link:"https://www.ozon.ru/product/mysh-vxe-r1-se-black-huano-blue-glow-v2-paw3395-se-igrovaya-besprovodnaya-18000-dpi-superlegkaya-5452704736/"
     },
@@ -108,7 +108,7 @@
       emoji:"📱",
       image:"https://ir-20.ozone.ru/s3/multimedia-1-j/wc1000/12637556479.jpg",
       price:"971 ₽ · Озон (цена может меняться)",
-      description:"Новый чёрный чехол для iPhone 15 Pro с MagSafe.",
+      description:"Мне нужен новый чехол, потому что старый уже начинает ломаться.",
       details:"Мне сейчас действительно нужен новый чехол, потому что старый уже начинает ломаться. Хочу заменить его на этот чёрный чехол с MagSafe.",
       link:"https://www.ozon.ru/product/chehol-na-iphone-15-pro-magsafe-4855292358/"
     },
@@ -116,9 +116,11 @@
       name:"Деньги",
       category:"Другое",
       emoji:"💵",
+      image:"",
       price:"Любая сумма",
       description:"Можно подарить любую сумму — столько, сколько будет удобно.",
-      details:"Буду рад любой сумме. Здесь нет определённой цены — можно подарить столько, сколько вам удобно."
+      details:"Если не хочется выбирать конкретный подарок, можно подарить любую сумму. Буду рад любой сумме, которую удобно подарить.",
+      link:""
     }
   ];
   const grid=document.getElementById('grid'), modal=document.getElementById('modal'), authModal=document.getElementById('auth-modal');
@@ -139,7 +141,7 @@
   }
   function setAccountMessage(message){document.getElementById('account-status').textContent=message;}
   function transliterate(value){const map={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};return value.toLowerCase().split('').map(c=>map[c]??c).join('').replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'');}
-  function makeLoginEmail(first,last){return `${transliterate(first)}.${transliterate(last)}@wishlist.example.com`;}
+  function makeLoginEmail(first,last){return `${transliterate(first)}.${transliterate(last)}@wishlist.invalid`;}
   function openAuth(mode){authMode=mode;document.getElementById('auth-title').textContent=mode==='signup'?'РЕГИСТРАЦИЯ':'ВХОД';document.getElementById('name-fields').style.display='block';document.getElementById('auth-password').autocomplete=mode==='signup'?'new-password':'current-password';document.getElementById('auth-submit').textContent=mode==='signup'?'Создать аккаунт':'Войти';document.getElementById('auth-switch').textContent=mode==='signup'?'Уже есть аккаунт? Войти':'Нет аккаунта? Зарегистрироваться';document.getElementById('auth-error').textContent='';document.getElementById('auth-form').reset();authModal.showModal();}
   function updateAuthUI(){const actions=document.getElementById('auth-actions');if(currentUser){const fullName=[currentProfile?.first_name,currentProfile?.last_name].filter(Boolean).join(' ');setAccountMessage(`Вы вошли${fullName?' как '+fullName:''}. Теперь можно бронировать подарки.`);actions.innerHTML='<button class="btn secondary small-btn" id="logout-btn">Выйти</button>';document.getElementById('logout-btn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();});}else{setAccountMessage('Чтобы забронировать подарок, войдите или зарегистрируйтесь.');actions.innerHTML='<button class="btn secondary small-btn" id="login-open">Войти</button><button class="btn small-btn" id="signup-open">Регистрация</button>';document.getElementById('login-open').addEventListener('click',()=>openAuth('login'));document.getElementById('signup-open').addEventListener('click',()=>openAuth('signup'));}render();}
   async function reserveGift(index,button){const id=giftIds[index];button.disabled=true;button.textContent='Бронируем…';const {data,error}=await supabaseClient.rpc('reserve_gift',{gift_id:id});if(error){alert('Не удалось забронировать: '+error.message);button.disabled=false;button.textContent='Забронировать подарок';return;}if(data!==true){alert('Этот подарок уже забронировали.');}await loadGiftRows();}
